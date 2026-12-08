@@ -12,7 +12,7 @@ import type { ProductId } from "@/lib/payments/pro";
 
 type StoreLinks = { home: string; products: Record<ProductId, string> };
 
-export const NAVER_STORE: StoreLinks = {
+const NAVER_STORE: StoreLinks = {
   /** The store's front page, e.g. https://smartstore.naver.com/aihaeba */
   home: "",
   products: {
