@@ -28,7 +28,7 @@ export interface PaymentRecord {
 
 type PaymentRow = { order_id: string; amount: number; status: PaymentRecord["status"]; created_at: string; plan: string | null; receipt_url: unknown; refunded_amount?: number };
 
-/** The user's orders, newest first (RLS: own rows only). Receipt URL comes from Toss's stored payment object. */
+/** The user's orders, newest first (RLS: own rows only). Older Toss orders carry a receipt URL in their stored payment object; Naver receipts live in Naver Pay. */
 export async function getPaymentHistory(): Promise<PaymentRecord[]> {
   const supabase = await createClient();
   const user = await getCurrentUser();

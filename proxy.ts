@@ -17,7 +17,7 @@ export async function proxy(request: NextRequest) {
 
   // CSRF backstop on top of SameSite cookies: a browser POST to our API
   // from another site carries that site's Origin. Server-to-server calls
-  // (the Toss webhook, Vercel cron) send no Origin and pass.
+  // (webhooks, Vercel cron) send no Origin and pass.
   if (isCrossSiteWrite({ method: request.method, path: request.nextUrl.pathname, origin: request.headers.get("origin"), selfOrigin: request.nextUrl.origin, siteUrl: process.env.NEXT_PUBLIC_SITE_URL })) {
     return NextResponse.json({ error: "cross-site request blocked" }, { status: 403 });
   }

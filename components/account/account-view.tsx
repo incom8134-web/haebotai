@@ -19,6 +19,7 @@ import type { ConsentState } from "@/lib/consent";
 import { FREE_OWN_KEY, MEMBER_API_KEYS, MEMBER_KEY_PROVIDERS, OWN_KEY_ONLY, STUDENT_PLAN } from "@/lib/site/access";
 import { isPaidPlan, PRODUCTS } from "@/lib/payments/pro";
 import { UpgradeCard } from "@/components/upgrade-button";
+import { RedeemForm } from "@/components/account/redeem-form";
 
 const won = (n: number) => `₩${n.toLocaleString("ko-KR")}`;
 
@@ -317,6 +318,14 @@ function MembershipPanel({ membership, payments }: { membership: Membership; pay
         ) : null}
       </section>
 
+      <section className="glass mt-4 grid gap-5 rounded-[24px] p-6 md:grid-cols-[1fr_1.2fr]" aria-labelledby="redeem-code">
+        <div>
+          <h2 id="redeem-code" className="font-semibold">{L({ ko: "구매 코드 등록", en: "Redeem a purchase code" })}</h2>
+          <p className="mt-2 text-sm leading-relaxed break-keep text-fg-muted">{L({ ko: "네이버 스마트스토어에서 구매하면 톡톡으로 코드를 보내 드려요. 여기에 넣으면 바로 플랜과 크레딧이 들어가요.", en: "After you buy on our Naver Smart Store, we send a code through TalkTalk. Enter it here and your plan and credits arrive at once." })}</p>
+        </div>
+        <RedeemForm />
+      </section>
+
       {payments.length > 0 ? <PaymentHistory payments={payments} /> : null}
     </>
   );
@@ -419,8 +428,8 @@ function PaymentHistory({ payments }: { payments: PaymentRecord[] }) {
       </ul>
       <p className="mt-2 text-2xs break-keep text-fg-subtle">
         {L({
-          ko: "카드 영수증은 토스페이먼츠에서 발급해요. 계좌이체로 결제할 때 현금영수증 번호를 넣으면 자동으로 발급돼요. 사업자는 결제마다 세금계산서를 신청할 수 있어요.",
-          en: "Card receipts come from Toss Payments. Paying by bank transfer, enter your cash-receipt number and it's issued automatically. Businesses can request a tax invoice for each payment.",
+          ko: "구매 영수증과 현금영수증은 네이버페이 주문 내역에서 받을 수 있어요. 사업자는 결제마다 세금계산서를 신청할 수 있어요.",
+          en: "Purchase and cash receipts are in your Naver Pay order history. Businesses can request a tax invoice for each payment.",
         })}
       </p>
     </section>

@@ -1,7 +1,6 @@
 // The operator's legal details, shown in the footer and the legal pages
 // (/legal/terms, /legal/privacy, /legal/refund). Korean e-commerce law
-// (전자상거래법 §10) and Toss Payments' merchant review require them on
-// the site. Every empty value renders as "(등록 예정)" — fill them in
+// (전자상거래법 §10) requires them on the site. Every empty value renders as "(등록 예정)" — fill them in
 // here once and every page picks them up.
 
 export const BUSINESS = {

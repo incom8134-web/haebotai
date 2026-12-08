@@ -634,7 +634,7 @@ export async function listReferralPayouts(): Promise<AdminPayoutSummary | null> 
     buyersOf.set(c.referrer_id, [...new Set([...(buyersOf.get(c.referrer_id) ?? []), c.buyer_id])]);
   }
   const people = [...new Set([...inviters, ...[...buyersOf.values()].flat()])];
-  // Masked card numbers per person, from Toss's payment records.
+  // Masked card numbers per person, from stored payment records (older Toss orders carry them).
   const cardsOf = new Map<string, string[]>();
   if (people.length) {
     const { data: cardRows } = await admin.from("payments").select("user_id, card:raw->card->>number").in("user_id", people).in("status", ["done", "canceled"]);
@@ -712,7 +712,7 @@ export interface AdminPaymentRow {
   method: string | null;
   approvedAt: string | null;
   createdAt: string;
-  /** Refundable at Toss from here (a paid order with money left on it). */
+  /** A paid order with money left on it: a refund made on Naver can be recorded from here. */
   refundable: boolean;
 }
 

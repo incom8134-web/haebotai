@@ -611,7 +611,7 @@ const LICENSE_ROWS: string[][] = [
   ["Lenis", "MIT", "생성한 홈페이지의 부드러운 스크롤"],
   ["Motion", "MIT", "서비스 화면 애니메이션"],
   ["Lucide", "ISC", "아이콘"],
-  ["Supabase JS, Upstash, Toss Payments SDK", "MIT", "인증·데이터, 요청 제한, 결제"],
+  ["Supabase JS, Upstash", "MIT", "인증·데이터, 요청 제한"],
   ["Google Gen AI SDK", "Apache 2.0", "Gemini 연동"],
   ["Anthropic SDK", "MIT", "Claude 연동 (회원 API 키)"],
   ["docx, pptxgenjs, exceljs, pdfkit, jszip", "MIT", "Word·PowerPoint·Excel·PDF·ZIP 내보내기"],

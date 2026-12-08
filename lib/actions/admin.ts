@@ -13,8 +13,7 @@ import { normalizeName } from "@/lib/member-name";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { envHostList, normalizeHostEntry } from "@/lib/platform-access";
 import { isHost } from "@/lib/platform-access-server";
-import { cancelTossPayment } from "@/lib/payments/toss";
-import { reconcileOrder } from "@/lib/payments/reconcile";
+import { productFor } from "@/lib/payments/pro";
 
 /** Enough for a team and its partners; a longer list belongs in a table. */
 const HOST_LIMIT = 200;
@@ -490,9 +489,10 @@ export async function removeShowcase(_prev: AdminActionState, formData: FormData
 // ── Payments: refunds and tax invoices ─────────────────────────────────
 
 /**
- * Refunds an order at Toss (all of it, or `amount` won), then reconciles:
- * revoke_order takes back credits and plan days in proportion and cancels
- * or shrinks the inviter's share (migration 0025).
+ * Records a refund staff already made in the Naver Smart Store seller center
+ * (all of what's left, or `amount` won): revoke_order takes back credits and
+ * plan days in proportion and cancels or shrinks the inviter's share
+ * (migration 0025). No money moves from here.
  */
 export async function refundPayment(_prev: AdminActionState, formData: FormData): Promise<AdminActionState> {
   const staff = await getAdminUser();
@@ -502,17 +502,23 @@ export async function refundPayment(_prev: AdminActionState, formData: FormData)
   const rawAmount = String(formData.get("amount") ?? "").replace(/[,\s원₩]/g, "");
   if (!reason) return { ok: false, message: "reason_required" };
   const admin = createAdminClient();
-  const { data: order } = await admin.from("payments").select("payment_key, amount, status").eq("order_id", orderId).maybeSingle();
-  if (!order?.payment_key || order.status !== "done") return { ok: false, message: "refund_failed" };
-  const amount = rawAmount ? Number(rawAmount) : undefined;
-  if (amount !== undefined && (!Number.isInteger(amount) || amount <= 0 || amount > order.amount)) return { ok: false, message: "refund_amount_invalid" };
-  const res = await cancelTossPayment({ paymentKey: order.payment_key, reason, cancelAmount: amount, idempotencyKey: `refund-${orderId}-${amount ?? "all"}-${Date.now()}` });
-  if (!res.ok) {
-    await logAdminAction(staff.id, "refund_failed", "payments", orderId, { code: res.code, message: res.message });
+  const { data: order } = await admin.from("payments").select("amount, status, plan, refunded_amount").eq("order_id", orderId).maybeSingle();
+  if (!order || order.status !== "done") return { ok: false, message: "refund_failed" };
+  const left = order.amount - (order.refunded_amount ?? 0);
+  const amount = rawAmount ? Number(rawAmount) : left;
+  if (!Number.isInteger(amount) || amount <= 0 || amount > left) return { ok: false, message: "refund_amount_invalid" };
+  const product = productFor(order.plan);
+  const { data: revoked, error } = await admin.rpc("revoke_order", {
+    p_order_id: orderId,
+    p_remaining: left - amount,
+    p_days: product?.days ?? 0,
+    p_credits: product?.credits ?? 0,
+  });
+  if (error || !revoked) {
+    await logAdminAction(staff.id, "refund_failed", "payments", orderId, { amount, message: error?.message ?? "nothing_to_revoke" });
     return { ok: false, message: "refund_failed" };
   }
-  await reconcileOrder(orderId);
-  await logAdminAction(staff.id, "refund", "payments", orderId, { amount: amount ?? order.amount, reason });
+  await logAdminAction(staff.id, "refund", "payments", orderId, { amount, reason, revoked });
   revalidatePath("/admin/payments");
   return { ok: true, message: "refunded" };
 }

@@ -9,16 +9,16 @@ import { TOOL_REDIRECTS } from "./lib/tools/tool-redirects";
 const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).host : "*.supabase.co";
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://js.tosspayments.com https://*.tosspayments.com https://cdn.jsdelivr.net",
+  "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
-  `img-src 'self' data: blob: https://${supabase} https://*.tosspayments.com`,
+  `img-src 'self' data: blob: https://${supabase}`,
   "font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net",
-  `connect-src 'self' https://${supabase} wss://${supabase} https://*.tosspayments.com`,
-  "frame-src 'self' blob: https://*.tosspayments.com https://www.google.com",
+  `connect-src 'self' https://${supabase} wss://${supabase}`,
+  "frame-src 'self' blob: https://www.google.com",
   "media-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://*.tosspayments.com",
+  "form-action 'self'",
   "report-uri /api/csp-report",
 ].join("; ");
 
@@ -58,9 +58,8 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
       },
       {
-        // Checkout return pages are left frameable in case Toss's payment
-        // layer loads them inside its iframe.
-        source: "/:path((?!account/membership/checkout).*)",
+        // No page may be framed by another site (clickjacking).
+        source: "/:path*",
         headers: [
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },

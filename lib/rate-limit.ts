@@ -40,10 +40,10 @@ export const exportLimiter = new Ratelimit({
   prefix: "ratelimit:export",
 });
 
-// Low-volume actions a person does a few times at most — checkout,
-// consent changes, support tickets, API-key tests, account deletion —
-// keyed per action and member. 10 per 10 minutes stops scripted abuse
-// (and a payment-order loop) without ever touching a real user.
+// Low-volume actions a person does a few times at most — consent changes,
+// support tickets, API-key tests, account deletion — keyed per action and
+// member. 10 per 10 minutes stops scripted abuse without ever touching a
+// real user.
 const sensitiveLimiter = new Ratelimit({
   redis,
   limiter: Ratelimit.slidingWindow(10, "10 m"),
@@ -64,12 +64,20 @@ export async function limitSensitive(action: string, who: string): Promise<Respo
   const r = await checkRateLimit(sensitiveLimiter, `${action}:${who}`);
   return r.ok ? null : Response.json({ error: "요청이 너무 잦습니다. 잠시 후 다시 시도해주세요." }, { status: 429, headers: { "Retry-After": String(r.retryAfterSeconds ?? 60) } });
 }
-// Checkout order + confirm: a real purchase needs one of each, and confirm
-// calls the Toss API, so a loop here costs external requests.
+// Payment paperwork a member files a few times at most (tax invoice requests).
 export const paymentLimiter = new Ratelimit({
   redis,
   limiter: Ratelimit.slidingWindow(10, "1 m"),
   prefix: "ratelimit:payment",
+});
+
+// Naver purchase codes (lib/actions/redeem.ts): a code has 80 random bits,
+// so this only keeps a script from hammering the database, never a buyer
+// who mistyped once or twice.
+export const redeemLimiter = new Ratelimit({
+  redis,
+  limiter: Ratelimit.slidingWindow(10, "10 m"),
+  prefix: "ratelimit:redeem",
 });
 
 // Account deletion walks and deletes every stored file — heavy, and never

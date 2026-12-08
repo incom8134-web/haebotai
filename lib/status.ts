@@ -1,6 +1,6 @@
 import "server-only";
 import { env } from "@/lib/env";
-import { tossConfigured } from "@/lib/payments/toss";
+import { storeOpen } from "@/lib/site/store";
 
 // Live checks for the public /status page. Results are memoized per server
 // instance for 60s so a busy (or hostile) visitor can't turn the page into
@@ -43,7 +43,7 @@ export async function getStatus(): Promise<StatusReport> {
       { id: "database", state: database },
       { id: "ai", state: ai },
       { id: "ratelimit", state: ratelimit },
-      { id: "payments", state: tossConfigured() ? "up" : "not_configured" },
+      { id: "payments", state: storeOpen() ? "up" : "not_configured" },
     ],
   };
   memo = { at: Date.now(), report };
