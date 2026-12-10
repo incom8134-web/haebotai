@@ -16,8 +16,8 @@ const NAVER_STORE: StoreLinks = {
   /** The store's front page, e.g. https://smartstore.naver.com/aihaeba */
   home: "https://smartstore.naver.com/jcode_edu",
   products: {
-    plus: "https://smartstore.naver.com/jcode_edu/products/13832949684",
-    pro: "https://smartstore.naver.com/jcode_edu/products/13832942780",
+    plus: "https://smartstore.naver.com/jcode_edu/products/13832942780",
+    pro: "https://smartstore.naver.com/jcode_edu/products/13832949684",
     topup: "",
   },
 };
