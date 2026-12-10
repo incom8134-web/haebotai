@@ -176,10 +176,10 @@ function LowCreditBanner({ balance, paid }: { balance: number; paid: boolean }) 
         {empty
           ? L({ ko: "크레딧을 모두 썼어요.", en: "You're out of credits." })
           : L({ ko: `크레딧이 ${balance.toLocaleString()} 남았어요.`, en: `Only ${balance.toLocaleString()} credits left.` })}{" "}
-        <span className="text-fg-muted">{L({ ko: "크레딧을 충전하면 계속 쓸 수 있어요.", en: "Top up credits to keep going." })}</span>
+        <span className="text-fg-muted">{L(paid ? { ko: "플랜 코드를 다시 등록하면 크레딧이 더해져요.", en: "Redeem another plan code to add credits." } : { ko: "플랜을 고르면 계속 쓸 수 있어요.", en: "Choose a plan to keep going." })}</span>
       </p>
-      <Link href={paid ? "/account/membership/checkout?product=topup" : "/account/membership"} className="shrink-0 font-medium text-studio-cyan hover:underline">
-        {L({ ko: "충전하기", en: "Top up" })}
+      <Link href="/account/membership" className="shrink-0 font-medium text-studio-cyan hover:underline">
+        {L({ ko: "멤버십", en: "Membership" })}
       </Link>
       <button type="button" onClick={() => setDismissedAt(String(balance))} aria-label={L({ ko: "닫기", en: "Dismiss" })} className="grid size-7 shrink-0 place-items-center rounded-lg text-fg-muted hover:bg-surface-2/60 hover:text-fg">
         <X size={14} aria-hidden />

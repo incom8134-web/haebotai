@@ -9,7 +9,7 @@ Decided 2026-10-29 (lib/site/access.ts `ACCESS_MODEL = "saas"`).
 | Free | ₩0 | none — runs use the member's Gemini key | ₩0 on the platform key |
 | Plus | ₩29,900 / 30 days | 2,000 | ≈ ₩10,000 |
 | Pro | ₩59,900 / 30 days | 6,000 | ≈ ₩30,000 |
-| Top-up (Plus/Pro only) | ₩5,900 | 500 | ≈ ₩2,500 |
+| Top-up (no longer sold) | ₩5,900 | 500 | ≈ ₩2,500 |
 
 Prices and credits live in `lib/payments/pro.ts` (`PRODUCTS`); per-tool
 credits in `lib/tools/registry/*` (`estimatedCredits`, see the note in
@@ -25,7 +25,7 @@ Net revenue = price ÷ 1.1 (VAT) × (1 − store fee). The fee is an estimate
 |---|---|---|---|
 | Plus | ≈ ₩26,280 | ₩10,000 | ≈ 62% |
 | Pro | ≈ ₩52,660 | ₩30,000 | ≈ 43% |
-| Top-up | ≈ ₩5,190 | ₩2,500 | ≈ 52% |
+| Top-up (no longer sold) | ≈ ₩5,190 | ₩2,500 | ≈ 52% |
 
 On the VAT-inclusive price the cost shares are 33% and 50% (the 67% / 50%
 figures). Most members don't use every credit, so the real margin is
@@ -33,8 +33,8 @@ higher; re-measure per-tool costs against Google Cloud billing monthly.
 
 ## Recommended billing path
 
-1. **Now — 30-day passes on Naver Smart Store.** Members buy Plus, Pro or
-   a top-up on the store. Staff create a one-time purchase code in
+1. **Now — 30-day passes on Naver Smart Store.** Members buy Plus or Pro on
+   the store (top-ups are no longer sold). Staff create a one-time purchase code in
    `/admin/payments` (note the Naver order number), send it to the buyer,
    and the member enters it under Membership or on the checkout page.
    `redeem_code` (migration 0026) records a `naver_…` payment and calls

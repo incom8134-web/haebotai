@@ -5,7 +5,7 @@ import { Copy, KeyRound, Store, X } from "lucide-react";
 import { useBi } from "@/lib/i18n/context";
 import { createRedeemCodes, revokeRedeemCode, type CodesState } from "@/lib/actions/redeem-admin";
 import type { AdminRedeemCode } from "@/lib/admin-redeem";
-import { PRODUCTS, type ProductId } from "@/lib/payments/pro";
+import { ON_SALE, PRODUCTS, type ProductId } from "@/lib/payments/pro";
 import { Card, Pill } from "@/components/admin/ui";
 import { ActionNote, btnGhost, btnPrimary, field, fmtDateTime, num } from "@/components/admin/kit";
 import { cn } from "@/lib/utils";
@@ -96,7 +96,7 @@ export function RedeemCodes({ codes }: { codes: AdminRedeemCode[] | null }) {
         <label className="text-xs font-semibold text-fg-muted">
           {L({ ko: "상품", en: "Product" })}
           <select name="product" defaultValue="plus" className={cn(field, "mt-1")}>
-            {(Object.keys(PRODUCTS) as ProductId[]).map((p) => (
+            {ON_SALE.map((p) => (
               <option key={p} value={p}>{L(PRODUCT_NAME[p])} · {won(PRODUCTS[p].amount)}</option>
             ))}
           </select>

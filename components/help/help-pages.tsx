@@ -29,7 +29,7 @@ export function HelpHome() {
     OWN_KEY_ONLY
       ? { href: "/pricing", icon: CircleGauge, title: { ko: "요금", en: "Pricing" }, body: { ko: "AI는 내 API 키로 실행", en: "The AI runs on your own key" } }
       : { href: "/pricing", icon: CircleGauge, title: { ko: "요금·크레딧", en: "Pricing & credits" }, body: { ko: "플랜과 도구별 크레딧", en: "Plans and credits per tool" } },
-    { href: "/account/membership", icon: Crown, title: { ko: "멤버십", en: "Membership" }, body: { ko: "플러스·프로·충전 구매 코드 등록", en: "Enter codes for Plus, Pro or top-ups" } },
+    { href: "/account/membership", icon: Crown, title: { ko: "멤버십", en: "Membership" }, body: { ko: "플러스·프로 구매 코드 등록", en: "Enter Plus or Pro codes" } },
     { href: "/legal/terms", icon: ShieldCheck, title: { ko: "약관·정책", en: "Terms & policies" }, body: { ko: "이용약관·개인정보·환불", en: "Terms, privacy, refunds" } },
     { href: "/help/whats-new", icon: Sparkle, title: { ko: "새로운 점", en: "What's new" }, body: { ko: `v${PATCH_NOTES[0].version} · ${PATCH_NOTES[0].date}`, en: `v${PATCH_NOTES[0].version} · ${PATCH_NOTES[0].date}` } },
     { href: "/help/user-guide", icon: FileText, title: { ko: "도구 사용 설명서", en: "Tool user guide" }, body: { ko: "가입부터 인기 도구 6가지까지 (PDF)", en: "Sign-up to six popular tools (PDF)" } },

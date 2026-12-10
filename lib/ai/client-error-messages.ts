@@ -131,7 +131,7 @@ const PATTERNS: { test: (msg: string) => boolean; map: (msg: string) => MappedEr
   },
   {
     test: (m) => m.includes("크레딧이 부족"),
-    map: () => ({ ko: "크레딧이 부족해요.", en: "Not enough credits.", link: "/account/membership", linkLabel: { ko: "크레딧 충전하기", en: "Top up credits" } }),
+    map: () => ({ ko: "크레딧이 부족해요.", en: "Not enough credits.", link: "/account/membership", linkLabel: { ko: "멤버십 보기", en: "View membership" } }),
   },
   {
     // FREE_KEY_REQUIRED_MESSAGE (lib/run-access.ts): a Free account with no working key.

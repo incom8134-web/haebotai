@@ -36,8 +36,8 @@ export function planReminders(m: { plan: string; expiresAt: string | null; daysL
       id: `r:low:${m.expiresAt?.slice(0, 10) ?? ""}`,
       tone: "info",
       title: { ko: `크레딧이 ${balance.toLocaleString("ko-KR")} 남았어요`, en: `${balance.toLocaleString("en-US")} credits left` },
-      body: { ko: `${PRODUCTS.topup.credits} 크레딧을 ₩${PRODUCTS.topup.amount.toLocaleString("ko-KR")}에 충전할 수 있어요. 충전한 크레딧은 유효기간이 없어요.`, en: `Top up ${PRODUCTS.topup.credits} credits for ₩${PRODUCTS.topup.amount.toLocaleString("en-US")}. Top-up credits never expire.` },
-      link: "/account/membership/checkout?product=topup",
+      body: { ko: "플랜 코드를 다시 등록하면 30일과 그 플랜의 크레딧이 더해져요. 이미지 작업이 많다면 프로가 맞아요.", en: "Redeem another plan code to add 30 days and that plan's credits. Doing lots of image work? Pro fits." },
+      link: "/account/membership",
     });
   }
   return out;

@@ -1,15 +1,16 @@
-// What Plus, Pro and a top-up cost and grant. Plans are sold on the Naver
+// What Plus and Pro cost and grant. Plans are sold on the Naver
 // Smart Store (lib/site/store.ts) and granted when the buyer redeems the
 // code staff send them (lib/payments/redeem-code.ts, migration 0026); the
 // grant always comes from this list on the server, never from the buyer.
 // Plus and Pro are 30-day passes with no auto-renewal: buying again
-// stacks 30 days. A top-up adds credits to a running plan.
+// stacks 30 days. Top-ups (500 extra credits) are no longer sold; the id
+// stays so earlier top-up payments keep their label and refund rules.
 //
 // 1 credit ≈ ₩5 of AI cost (tool prices in lib/tools/registry). Each
 // purchase grants at most this much AI cost (prices include 10% VAT):
 //   Plus  ₩29,900 → 2,000 credits ≈ ₩10,000
 //   Pro   ₩59,900 → 6,000 credits ≈ ₩30,000
-//   Top-up ₩5,900 →   500 credits ≈ ₩2,500
+//   Top-up ₩5,900 →   500 credits ≈ ₩2,500 (no longer sold)
 
 export type ProductId = "plus" | "pro" | "topup";
 
@@ -38,8 +39,11 @@ export function isPaidPlan(plan: string | null | undefined): plan is "plus" | "p
   return plan === "plus" || plan === "pro";
 }
 
-/** Who may buy what: a top-up only on a running Plus or Pro. */
-export function canBuy(product: ProductId, currentPlan: string): { ok: true } | { ok: false; reason: "plan_required" } {
-  if (product === "topup" && !isPaidPlan(currentPlan)) return { ok: false, reason: "plan_required" };
-  return { ok: true };
+/** What is on sale now. */
+export const ON_SALE: readonly ProductId[] = ["plus", "pro"];
+
+/** A product that can be bought or get a purchase code today; null for anything else, top-ups included. */
+export function saleProductFor(id: unknown): Product | null {
+  const product = productFor(id);
+  return product && ON_SALE.includes(product.id) ? product : null;
 }

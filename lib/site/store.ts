@@ -2,7 +2,7 @@ import type { ProductId } from "@/lib/payments/pro";
 
 // Where paid plans are sold: the operator's Naver Smart Store. Free
 // accounts run every tool on their own Gemini key (lib/site/access.ts);
-// buying Plus, Pro or a top-up happens on Naver, and the buyer then enters
+// buying Plus or Pro happens on Naver, and the buyer then enters
 // the purchase code staff send them (/account/membership/checkout,
 // lib/payments/redeem-code.ts).
 //

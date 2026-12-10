@@ -4,12 +4,12 @@ import Link from "next/link";
 import { ArrowLeft, Crown, ExternalLink, Store } from "lucide-react";
 import { useBi } from "@/lib/i18n/context";
 import type { Membership } from "@/lib/membership";
-import { canBuy, type Product, type ProductId } from "@/lib/payments/pro";
+import type { Product, ProductId } from "@/lib/payments/pro";
 import { PageHeader, primaryButton } from "@/components/site/page";
 import { RedeemForm } from "@/components/account/redeem-form";
 import { cn } from "@/lib/utils";
 
-// Buying a plan (/account/membership/checkout?product=plus|pro|topup): the
+// Buying a plan (/account/membership/checkout?product=plus|pro): the
 // purchase itself happens on the operator's Naver Smart Store
 // (lib/site/store.ts); staff then send a code, and the buyer enters it here.
 
@@ -35,18 +35,15 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 
 export function NaverCheckout({ membership, product, storeLink }: { membership: Membership; product: Product; storeLink: string | null }) {
   const L = useBi();
-  const allowed = canBuy(product.id, membership.plan).ok;
   return (
     <>
       <Link href="/account/membership" className="mb-5 inline-flex items-center gap-1.5 text-sm text-fg-muted transition-colors hover:text-fg">
         <ArrowLeft size={15} aria-hidden /> {L({ ko: "멤버십", en: "Membership" })}
       </Link>
       <PageHeader
-        title={product.id === "topup" ? L({ ko: "크레딧 충전", en: "Top up credits" }) : L({ ko: `${NAME[product.id].ko} 시작하기`, en: `Get ${NAME[product.id].en}` })}
+        title={L({ ko: `${NAME[product.id].ko} 시작하기`, en: `Get ${NAME[product.id].en}` })}
         lead={L(
-          product.id === "topup"
-            ? { ko: `${won(product.amount)}로 ${product.credits.toLocaleString()} 크레딧을 더해요. 충전한 크레딧은 유효기간이 없어요.`, en: `${won(product.amount)} adds ${product.credits.toLocaleString()} credits. Top-up credits never expire.` }
-            : {
+            {
                 ko: `${won(product.amount)}로 ${product.days}일 동안 ${NAME[product.id].ko}를 쓰고 ${product.credits.toLocaleString()} 크레딧을 받아요. 자동 결제는 없어요.`,
                 en: `${won(product.amount)} for ${product.days} days of ${NAME[product.id].en} and ${product.credits.toLocaleString()} credits. No automatic renewal.`,
               },
@@ -56,12 +53,7 @@ export function NaverCheckout({ membership, product, storeLink }: { membership: 
       <div className="grid gap-4 lg:grid-cols-[1fr_320px] lg:items-start">
         <div className="space-y-4">
           <Step n={1} title={L({ ko: "네이버 스마트스토어에서 구매하기", en: "Buy on the Naver Smart Store" })}>
-            {!allowed ? (
-              <p className="text-sm break-keep text-fg-muted">
-                {L({ ko: "크레딧 충전은 플러스·프로 이용 중에만 할 수 있어요.", en: "Top-ups are for active Plus or Pro members." })}{" "}
-                <Link href="/account/membership" className="text-studio-cyan underline underline-offset-2">{L({ ko: "플랜 고르기", en: "Choose a plan" })}</Link>
-              </p>
-            ) : storeLink ? (
+            {storeLink ? (
               <>
                 <p className="text-sm leading-relaxed break-keep text-fg-muted">
                   {L({

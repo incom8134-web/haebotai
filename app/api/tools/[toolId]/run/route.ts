@@ -191,7 +191,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   if (!reservation.ok) {
     const insufficient = reservation.error.includes("insufficient_credits");
     return Response.json(
-      { error: insufficient ? "크레딧이 부족해요 — 멤버십에서 크레딧을 충전할 수 있어요" : `크레딧 확인 실패: ${reservation.error}`, ...(insufficient ? { code: "insufficient_credits" } : {}) },
+      { error: insufficient ? "크레딧이 부족해요 — 멤버십에서 플랜을 연장하거나 프로로 바꿀 수 있어요" : `크레딧 확인 실패: ${reservation.error}`, ...(insufficient ? { code: "insufficient_credits" } : {}) },
       { status: insufficient ? 402 : 500 },
     );
   }

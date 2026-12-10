@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getAdminUser, logAdminAction } from "@/lib/admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { codeHint, formatCode, hashCode, newCode } from "@/lib/payments/redeem-code";
-import { productFor, type ProductId } from "@/lib/payments/pro";
+import { saleProductFor, type ProductId } from "@/lib/payments/pro";
 
 // Staff side of Naver Smart Store sales (/admin/payments): make one code
 // per Naver order and send it to the buyer, or cancel a code that hasn't
@@ -18,7 +18,7 @@ const MAX_CODES = 50;
 export async function createRedeemCodes(_prev: CodesState, formData: FormData): Promise<CodesState> {
   const staff = await getAdminUser();
   if (!staff) return { ok: false, message: "not_admin" };
-  const product = productFor(formData.get("product"));
+  const product = saleProductFor(formData.get("product"));
   if (!product) return { ok: false, message: "code_product_invalid" };
   const count = Number(String(formData.get("count") ?? "1").trim() || "1");
   if (!Number.isInteger(count) || count < 1 || count > MAX_CODES) return { ok: false, message: "code_count_invalid" };

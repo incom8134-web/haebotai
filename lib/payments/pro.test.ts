@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { canBuy, isPaidPlan, PRODUCTS, productFor } from "./pro.ts";
+import { isPaidPlan, PRODUCTS, productFor, saleProductFor } from "./pro.ts";
 
 test("the price list: Plus and Pro are 30-day passes, a top-up adds credits only", () => {
   assert.deepEqual([PRODUCTS.plus.amount, PRODUCTS.plus.days, PRODUCTS.plus.credits], [29_900, 30, 2_000]);
@@ -25,9 +25,10 @@ test("paid plans are Plus and Pro", () => {
   assert.equal(isPaidPlan(null), false);
 });
 
-test("a top-up needs a running Plus or Pro; plans can be bought by anyone", () => {
-  assert.deepEqual(canBuy("topup", "free"), { ok: false, reason: "plan_required" });
-  assert.deepEqual(canBuy("topup", "plus"), { ok: true });
-  assert.deepEqual(canBuy("plus", "free"), { ok: true });
-  assert.deepEqual(canBuy("pro", "plus"), { ok: true });
+test("only Plus and Pro are on sale; a top-up id still resolves for old records", () => {
+  assert.equal(saleProductFor("plus"), PRODUCTS.plus);
+  assert.equal(saleProductFor("pro"), PRODUCTS.pro);
+  assert.equal(saleProductFor("topup"), null);
+  assert.equal(saleProductFor("toString"), null);
+  assert.equal(productFor("topup"), PRODUCTS.topup);
 });
