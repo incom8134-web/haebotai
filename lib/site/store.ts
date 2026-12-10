@@ -14,9 +14,9 @@ type StoreLinks = { home: string; products: Record<ProductId, string> };
 
 const NAVER_STORE: StoreLinks = {
   /** The store's front page, e.g. https://smartstore.naver.com/aihaeba */
-  home: "",
+  home: "https://smartstore.naver.com/jcode_edu",
   products: {
-    plus: "",
+    plus: "https://smartstore.naver.com/jcode_edu/products/13832949684",
     pro: "",
     topup: "",
   },
