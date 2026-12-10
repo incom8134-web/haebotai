@@ -85,7 +85,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   const reservation = cost > 0 ? await reserveCredits(user.id, cost) : ({ ok: true } as const);
   if (!reservation.ok) {
     const insufficient = reservation.error.includes("insufficient_credits");
-    return Response.json({ error: insufficient ? "크레딧이 부족해요 — 멤버십에서 크레딧을 충전할 수 있어요" : "크레딧 확인 실패", ...(insufficient ? { code: "insufficient_credits" } : {}) }, { status: insufficient ? 402 : 500 });
+    return Response.json({ error: insufficient ? "크레딧이 부족해요 — 멤버십에서 플랜을 연장하거나 프로로 바꿀 수 있어요" : "크레딧 확인 실패", ...(insufficient ? { code: "insufficient_credits" } : {}) }, { status: insufficient ? 402 : 500 });
   }
 
   const output = run.output as Record<string, unknown>;
@@ -199,7 +199,7 @@ async function reviseDocumentRun(opts: {
   const reservation = cost > 0 ? await reserveCredits(user.id, cost) : ({ ok: true } as const);
   if (!reservation.ok) {
     const insufficient = reservation.error.includes("insufficient_credits");
-    return Response.json({ error: insufficient ? "크레딧이 부족해요 — 멤버십에서 크레딧을 충전할 수 있어요" : "크레딧 확인 실패", ...(insufficient ? { code: "insufficient_credits" } : {}) }, { status: insufficient ? 402 : 500 });
+    return Response.json({ error: insufficient ? "크레딧이 부족해요 — 멤버십에서 플랜을 연장하거나 프로로 바꿀 수 있어요" : "크레딧 확인 실패", ...(insufficient ? { code: "insufficient_credits" } : {}) }, { status: insufficient ? 402 : 500 });
   }
   const output = run.output as Record<string, unknown>;
   const report = output.work_report as { contractText?: string } | undefined;

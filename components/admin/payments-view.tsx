@@ -7,15 +7,18 @@ import { useBi } from "@/lib/i18n/context";
 import { processTaxInvoice, refundPayment, type AdminActionState } from "@/lib/actions/admin";
 import type { AdminPaymentRow, AdminPayments, AdminTaxInvoice } from "@/lib/admin";
 import { COSTS } from "@/lib/admin-revenue";
+import type { AdminRedeemCode } from "@/lib/admin-redeem";
+import { RedeemCodes } from "@/components/admin/redeem-codes";
 import { formatBusinessNo } from "@/lib/tax-invoice";
 import { AdminPageHeader } from "@/components/admin/admin-shell";
 import { Card, Pill, StatCard } from "@/components/admin/ui";
 import { ActionNote, btnGhost, btnPrimary, field, fmtDateTime, num } from "@/components/admin/kit";
 import { cn } from "@/lib/utils";
 
-// /admin/payments — what came in against what it cost, every order with a
-// refund button (Toss refund → credits and days taken back, migration
-// 0025), and 세금계산서 requests to issue on 홈택스.
+// /admin/payments — what came in against what it cost, purchase codes for
+// Naver Smart Store orders, every order with a refund button (record a
+// refund made on Naver → credits and days taken back, migration 0025), and
+// 세금계산서 requests to issue on 홈택스.
 
 const won = (n: number) => `₩${num(n)}`;
 
@@ -50,18 +53,18 @@ function Refund({ row }: { row: AdminPaymentRow }) {
       <input type="hidden" name="orderId" value={row.orderId} />
       <div className="flex flex-wrap justify-end gap-2">
         <input name="amount" inputMode="numeric" placeholder={L({ ko: `전액 ${won(left)} (부분이면 금액)`, en: `All ${won(left)} (or an amount)` })} className={cn(field, "h-9 w-48")} aria-label={L({ ko: "환불 금액", en: "Refund amount" })} />
-        <input name="reason" required maxLength={200} placeholder={L({ ko: "사유 (토스 기록에 남아요)", en: "Reason (kept at Toss)" })} className={cn(field, "h-9 w-56")} aria-label={L({ ko: "사유", en: "Reason" })} />
+        <input name="reason" required maxLength={200} placeholder={L({ ko: "사유 (감사 로그에 남아요)", en: "Reason (kept in the audit log)" })} className={cn(field, "h-9 w-56")} aria-label={L({ ko: "사유", en: "Reason" })} />
       </div>
       <div className="flex gap-2">
         <button
           type="submit"
           disabled={pending}
           onClick={(e) => {
-            if (!window.confirm(L({ ko: `${row.email}님 결제를 토스페이먼츠에서 환불할까요? 되돌릴 수 없고, 환불 비율만큼 크레딧과 이용 기간을 거둬들여요.`, en: `Refund ${row.email}'s payment at Toss Payments? This can't be undone; credits and plan days are taken back in proportion.` }))) e.preventDefault();
+            if (!window.confirm(L({ ko: `${row.email}님 결제를 네이버에서 환불했나요? 기록하면 되돌릴 수 없고, 환불 비율만큼 크레딧과 이용 기간을 거둬들여요.`, en: `Did you refund ${row.email}'s payment on Naver? Recording it can't be undone; credits and plan days are taken back in proportion.` }))) e.preventDefault();
           }}
           className={cn(btnPrimary, "h-9 bg-danger px-3 hover:bg-danger/90")}
         >
-          {L({ ko: "환불하기", en: "Refund" })}
+          {L({ ko: "환불 기록", en: "Record refund" })}
         </button>
         <button type="button" onClick={() => setOpen(false)} className={cn(btnGhost, "h-9 px-2")} aria-label={L({ ko: "취소", en: "Cancel" })}><X className="size-4" aria-hidden /></button>
       </div>
@@ -94,7 +97,7 @@ function InvoiceDecide({ inv }: { inv: AdminTaxInvoice }) {
   );
 }
 
-export function PaymentsView({ data }: { data: AdminPayments }) {
+export function PaymentsView({ data, codes }: { data: AdminPayments; codes: AdminRedeemCode[] | null }) {
   const L = useBi();
   const s = data.summary;
   const open = data.invoices?.filter((i) => i.status === "requested") ?? [];
@@ -103,13 +106,13 @@ export function PaymentsView({ data }: { data: AdminPayments }) {
       <AdminPageHeader
         title={L({ ko: "매출·결제", en: "Revenue & payments" })}
         lead={L({
-          ko: `최근 ${data.days}일 매출과 비용 추정이에요. 수수료는 ${(COSTS.tossFeeRate * 100).toFixed(1)}%로 잡았어요(토스 계약 요율로 바꾸세요: lib/admin-revenue.ts). AI 비용은 회사 키로 쓴 크레딧 × ₩${COSTS.wonPerCredit}, 내 키로 실행한 무료 회원은 비용이 없어요. 호스트 실행은 [호스트]에서 봐요.`,
-          en: `Revenue and estimated costs for the last ${data.days} days. Fees are assumed at ${(COSTS.tossFeeRate * 100).toFixed(1)}% (set the Toss contract rate in lib/admin-revenue.ts). AI cost is credits spent on the company key × ₩${COSTS.wonPerCredit}; Free members on their own key cost nothing. Host runs are on Hosts.`,
+          ko: `최근 ${data.days}일 매출과 비용 추정이에요. 수수료는 ${(COSTS.feeRate * 100).toFixed(1)}%로 잡았어요(네이버 스마트스토어 수수료율로 바꾸세요: lib/admin-revenue.ts). AI 비용은 회사 키로 쓴 크레딧 × ₩${COSTS.wonPerCredit}, 내 키로 실행한 무료 회원은 비용이 없어요. 호스트 실행은 [호스트]에서 봐요.`,
+          en: `Revenue and estimated costs for the last ${data.days} days. Fees are assumed at ${(COSTS.feeRate * 100).toFixed(1)}% (set your Naver Smart Store rate in lib/admin-revenue.ts). AI cost is credits spent on the company key × ₩${COSTS.wonPerCredit}; Free members on their own key cost nothing. Host runs are on Hosts.`,
         })}
       />
       <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label={L({ ko: "순매출 (환불 뺌)", en: "Net revenue" })} value={won(s.net)} icon={Banknote} tone="brand" note={L({ ko: `${s.orders}건 · 환불 ${won(s.refunds)}`, en: `${s.orders} orders · refunds ${won(s.refunds)}` })} />
-        <StatCard label={L({ ko: "부가세 · 결제 수수료", en: "VAT · payment fees" })} value={won(s.vat + s.tossFee)} icon={Percent} tone="operate" note={L({ ko: `부가세 ${won(s.vat)} · 수수료 ${won(s.tossFee)}`, en: `VAT ${won(s.vat)} · fees ${won(s.tossFee)}` })} />
+        <StatCard label={L({ ko: "부가세 · 결제 수수료", en: "VAT · payment fees" })} value={won(s.vat + s.fee)} icon={Percent} tone="operate" note={L({ ko: `부가세 ${won(s.vat)} · 수수료 ${won(s.fee)}`, en: `VAT ${won(s.vat)} · fees ${won(s.fee)}` })} />
         <StatCard label={L({ ko: "AI 비용 · 추천 수익", en: "AI cost · referral shares" })} value={won(s.aiCost + s.referral)} icon={Bot} tone="discover" note={L({ ko: `AI ${won(s.aiCost)} · 추천 ${won(s.referral)}`, en: `AI ${won(s.aiCost)} · referrals ${won(s.referral)}` })} />
         <StatCard label={L({ ko: "남는 돈 (추정)", en: "Margin (est.)" })} value={won(s.margin)} icon={TrendingUp} tone="campaign" alert={s.margin < 0} note={s.net ? L({ ko: `순매출의 ${Math.round((s.margin / s.net) * 100)}%`, en: `${Math.round((s.margin / s.net) * 100)}% of net` }) : undefined} />
       </div>
@@ -123,6 +126,8 @@ export function PaymentsView({ data }: { data: AdminPayments }) {
           ))}
         </div>
       ) : null}
+
+      <RedeemCodes codes={codes} />
 
       <Card title={L({ ko: `세금계산서 신청${open.length ? ` (${open.length})` : ""}`, en: `Tax invoice requests${open.length ? ` (${open.length})` : ""}` })} lead={L({ ko: "홈택스에서 발행한 뒤 '발행 완료'를 눌러 주세요. 회원 결제 내역에 바로 보여요.", en: "Issue it on Hometax, then press 'Issued'. It shows in the member's payment history." })} className="mb-5" bodyClassName="px-0 py-0">
         {data.invoices === null ? (
@@ -164,7 +169,7 @@ export function PaymentsView({ data }: { data: AdminPayments }) {
         )}
       </Card>
 
-      <Card title={L({ ko: "최근 결제", en: "Latest payments" })} lead={L({ ko: "환불하면 토스페이먼츠에서 돈이 돌아가고, 환불 비율만큼 크레딧·이용 기간을 거둬들이고, 추천 수익도 취소·감액돼요.", en: "A refund returns the money through Toss Payments, takes back credits and plan days in proportion, and cancels or shrinks the referral share." })} bodyClassName="px-0 py-0">
+      <Card title={L({ ko: "최근 결제", en: "Latest payments" })} lead={L({ ko: "돈은 네이버 스마트스토어 판매자센터에서 먼저 환불해요. 여기서 환불을 기록하면 환불 비율만큼 크레딧·이용 기간을 거둬들이고, 추천 수익도 취소·감액돼요.", en: "Refund the money in the Naver Smart Store seller center first. Recording the refund here takes back credits and plan days in proportion and cancels or shrinks the referral share." })} bodyClassName="px-0 py-0">
         {data.rows.length === 0 ? (
           <p className="px-5 py-6 text-sm text-fg-muted">{L({ ko: "아직 결제가 없어요.", en: "No payments yet." })}</p>
         ) : (
@@ -206,7 +211,7 @@ export function PaymentsView({ data }: { data: AdminPayments }) {
       </Card>
       <p className="mt-4 flex items-center gap-2 text-xs text-fg-subtle">
         <ReceiptText className="size-3.5" aria-hidden />
-        {L({ ko: "카드 영수증은 토스페이먼츠가 회원에게 직접 발급해요. 추천 수익 지급은 [추천 정산]에서 해요.", en: "Toss Payments issues card receipts to members directly. Referral payouts are under Referral payouts." })}
+        {L({ ko: "구매 영수증은 네이버가 구매자에게 직접 발급해요. 추천 수익 지급은 [추천 정산]에서 해요.", en: "Naver issues purchase receipts to buyers directly. Referral payouts are under Referral payouts." })}
       </p>
     </div>
   );

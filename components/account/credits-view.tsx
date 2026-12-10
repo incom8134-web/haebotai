@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Download, Gauge, KeyRound, Plus, RotateCcw, Timer } from "lucide-react";
+import { Download, Gauge, KeyRound, RotateCcw, Timer } from "lucide-react";
 import { getTool } from "@/lib/tools/registry";
 import { useBi, useLocale } from "@/lib/i18n/context";
 import type { PlanId } from "@/lib/site/plans";
@@ -18,7 +18,6 @@ import { planName } from "@/lib/site/plans";
 // this month, and the limits that apply regardless of credits.
 
 const ALLOWANCE: Record<PlanId, number | null> = { free: null, plus: PRODUCTS.plus.credits, pro: PRODUCTS.pro.credits, student: null };
-const won = (n: number) => `₩${n.toLocaleString("ko-KR")}`;
 
 const PROVIDER_BILLING: Record<string, { name: string; href: string }> = {
   google: { name: "Google Gemini", href: "https://console.cloud.google.com/billing" },
@@ -94,10 +93,6 @@ function CreditsView({ balance, plan, apiKeyConnected, usage, host = false }: { 
             <li className="flex gap-3"><RotateCcw size={16} className="mt-0.5 shrink-0 text-studio-cyan" aria-hidden /><span><b className="font-medium">{L({ ko: "실패·취소는 환불", en: "Failures are refunded" })}</b><span className="text-fg-muted"> — {L({ ko: "중간에 끊겨도 자동으로 돌려드려요.", en: "even if a run drops midway." })}</span></span></li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-2 text-sm">
-            {paid ? (
-              <Link href="/account/membership/checkout?product=topup" className="inline-flex items-center gap-1 text-studio-cyan underline underline-offset-2"><Plus size={13} aria-hidden /> {L({ ko: `${PRODUCTS.topup.credits} 크레딧 충전 (${won(PRODUCTS.topup.amount)})`, en: `Top up ${PRODUCTS.topup.credits} credits (${won(PRODUCTS.topup.amount)})` })}</Link>
-            ) : null}
-            {paid ? <span className="text-fg-subtle">·</span> : null}
             <Link href="/account/membership" className="text-studio-cyan underline underline-offset-2">{paid ? L({ ko: `${planName(plan).ko} 이용 중 · 멤버십`, en: `On ${planName(plan).en} · Membership` }) : L({ ko: "플랜 고르기", en: "Choose a plan" })}</Link>
             {MEMBER_API_KEYS && !paid ? (
               <>

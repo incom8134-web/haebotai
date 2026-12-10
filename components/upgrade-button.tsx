@@ -72,7 +72,7 @@ export function UpgradeCard({ plan, host = false, className }: { plan: string | 
       <div className="flex shrink-0 gap-2">
         {t.to === "plus" ? (
           <Link href="/account/membership/checkout?product=plus" className="inline-flex h-11 items-center rounded-2xl border border-hairline bg-surface px-4 text-sm font-semibold text-fg hover:bg-surface-2">
-            {L({ ko: "플러스 바로 결제", en: "Get Plus now" })}
+            {L({ ko: "플러스 구매하기", en: "Get Plus now" })}
           </Link>
         ) : null}
         <UpgradeButton plan={plan} host={host} />

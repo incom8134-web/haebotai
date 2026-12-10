@@ -1,19 +1,19 @@
 // Revenue against costs for /admin/payments. Pure, so it's tested.
 //
-// Everything is an estimate except the money Toss moved: the card fee is
-// a typical small-merchant rate (check the Toss contract), and AI cost is
+// Everything is an estimate except the money that moved: the sales fee is
+// an assumed rate (replace it with your Naver Smart Store rate), and AI cost is
 // credits spent on the platform key × ₩5 (lib/payments/pro.ts). Runs on a
 // member's own key cost the company nothing; host runs are on /admin/hosts.
 
 export const COSTS = {
-  /** Toss card/easy-pay fee, VAT included — replace with the contract rate. */
-  tossFeeRate: 0.034,
+  /** Store payment + sales fee, VAT included — an estimate; set your Naver Smart Store rate. */
+  feeRate: 0.034,
   /** AI cost per credit on the platform key (lib/payments/pro.ts). */
   wonPerCredit: 5,
 } as const;
 
 export interface RevenueInput {
-  /** approved: Toss approved it (approved_at set), so money moved even if it was refunded later. */
+  /** approved: the payment went through (approved_at set), so money moved even if it was refunded later. */
   payments: { amount: number; refunded: number; status: string; plan: string | null; approved: boolean }[];
   /** Credits charged for finished runs in the period (platform key only). */
   creditsUsed: number;
@@ -28,7 +28,7 @@ export interface RevenueSummary {
   /** Gross − refunds. */
   net: number;
   vat: number;
-  tossFee: number;
+  fee: number;
   aiCost: number;
   referral: number;
   /** Net without VAT, minus fees, AI cost and referral shares. */
@@ -44,7 +44,7 @@ export function revenueSummary(input: RevenueInput): RevenueSummary {
   const refunds = paid.reduce((s, p) => s + refundOf(p), 0);
   const net = gross - refunds;
   const vat = Math.round(net / 11);
-  const tossFee = Math.round(net * COSTS.tossFeeRate);
+  const fee = Math.round(net * COSTS.feeRate);
   const aiCost = input.creditsUsed * COSTS.wonPerCredit;
   const byPlan: RevenueSummary["byPlan"] = {};
   for (const p of paid) {
@@ -53,5 +53,5 @@ export function revenueSummary(input: RevenueInput): RevenueSummary {
     byPlan[k].orders++;
     byPlan[k].net += p.amount - refundOf(p);
   }
-  return { orders: paid.length, gross, refunds, net, vat, tossFee, aiCost, referral: input.referralShares, margin: net - vat - tossFee - aiCost - input.referralShares, byPlan };
+  return { orders: paid.length, gross, refunds, net, vat, fee, aiCost, referral: input.referralShares, margin: net - vat - fee - aiCost - input.referralShares, byPlan };
 }

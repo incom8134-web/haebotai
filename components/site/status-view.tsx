@@ -11,7 +11,7 @@ const NAMES: Record<ComponentId, { ko: string; en: string }> = {
   database: { ko: "로그인·데이터 저장", en: "Sign-in & data" },
   ai: { ko: "AI 생성 (Google Gemini)", en: "AI generation (Google Gemini)" },
   ratelimit: { ko: "요청 보호 (속도 제한)", en: "Request protection (rate limits)" },
-  payments: { ko: "결제 (토스페이먼츠)", en: "Payments (Toss Payments)" },
+  payments: { ko: "구매 (네이버 스마트스토어)", en: "Purchases (Naver Smart Store)" },
 };
 
 const STATE = {

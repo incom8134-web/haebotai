@@ -244,7 +244,7 @@ ${link}`;
           <section className="rounded-[24px] border border-hairline p-5 text-xs leading-relaxed break-keep text-fg-muted">
             <p className="mb-2 font-semibold text-fg">{L({ ko: "알아 두세요", en: "Good to know" })}</p>
             <ul className="list-disc space-y-1 pl-4">
-              <li>{L({ ko: `친구가 초대 링크로 가입한 날부터 ${REVENUE_SHARE.windowDays}일 동안의 플랜·충전 결제가 대상이에요.`, en: `Plan and top-up payments in the ${REVENUE_SHARE.windowDays} days after your friend joins count.` })}</li>
+              <li>{L({ ko: `친구가 초대 링크로 가입한 날부터 ${REVENUE_SHARE.windowDays}일 동안의 플랜 결제가 대상이에요.`, en: `Plan payments in the ${REVENUE_SHARE.windowDays} days after your friend joins count.` })}</li>
               <li>{L({ ko: `수익은 결제 후 ${REVENUE_SHARE.holdDays}일(환불 가능 기간) 동안 보류돼요. 그 사이 환불되면 취소되고, 출금 뒤 환불되면 다음 수익에서 차감돼요.`, en: `Earnings are held ${REVENUE_SHARE.holdDays} days (the refund window). A refund in that time cancels them; a refund after payout comes out of your next earnings.` })}</li>
               <li>{L({ ko: `${won(REVENUE_SHARE.minPayout)} 이상이면 정산을 신청할 수 있고, 사업소득세 3.3%(지방세 포함)를 떼고 본인 명의 계좌로 입금돼요.`, en: `From ${won(REVENUE_SHARE.minPayout)} you can request a payout; 3.3% tax (incl. local tax) is withheld and the rest goes to an account in your name.` })}</li>
               <li>{L({ ko: "내 다른 계정을 초대하는 등 부정한 방법으로 얻은 수익은 지급하지 않아요.", en: "Earnings from abuse, such as inviting your own other accounts, aren't paid." })}{" "}<Link href="/legal/terms#referral" className="underline underline-offset-2">{L({ ko: "이용약관", en: "Terms" })}</Link></li>

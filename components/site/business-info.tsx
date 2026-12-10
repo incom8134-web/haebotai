@@ -12,8 +12,7 @@ export function BusinessInfo({ className }: { className?: string }) {
   const L = useBi();
   const pending = (v: string) => (v.trim() ? v : L({ ko: "(등록 예정)", en: "(pending)" }));
   // The mail-order number only shows once it's registered — no "(pending)"
-  // row in the meantime. Live payments stay off until it's filled in
-  // (tossConfigured in lib/payments/toss.ts).
+  // row in the meantime.
   const rows: [string, string][] = [
     [L({ ko: "상호", en: "Company" }), pending(BUSINESS.companyName)],
     [L({ ko: "대표", en: "CEO" }), L({ ko: biz(BUSINESS.representative), en: BUSINESS.representativeEn || biz(BUSINESS.representative) })],

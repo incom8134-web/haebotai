@@ -17,7 +17,7 @@ The current access model is `saas` in `lib/site/access.ts`:
 - Free members run tools with their own Gemini API keys. Provider usage is
   billed to their Google accounts; image generation requires a key with billing enabled.
 - Plus and Pro members use the platform Gemini key and their purchased credits.
-  Plans last 30 days and do not renew automatically. Active subscribers can buy top-ups.
+  Plans last 30 days and do not renew automatically; buying again adds 30 days and that plan's credits.
 - Hosts use the platform key without credits. Host access comes from
   `ADMIN_EMAILS`, `PLATFORM_KEY_EMAILS`, or the staff-managed host list.
 - Members can store up to three keys, checked before saving and encrypted with

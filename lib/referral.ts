@@ -78,7 +78,7 @@ export type ReferralRisk = "same_email" | "same_card" | "same_name";
 
 export interface ReferralParty {
   email: string;
-  /** Masked card numbers Toss returned for this person's payments ("4330****1234****"). */
+  /** Masked card numbers from this person's stored payments (older Toss orders: "4330****1234****"). */
   cards: string[];
   /** Display name, or the payout account holder for the inviter. */
   name: string | null;

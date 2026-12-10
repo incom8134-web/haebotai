@@ -19,7 +19,7 @@ test("revenue: refunds, VAT, fees, AI cost and referral shares come off", () => 
   assert.equal(s.refunds, 15_800);
   assert.equal(s.net, 79_900);
   assert.equal(s.vat, 7_264);
-  assert.equal(s.tossFee, 2_717);
+  assert.equal(s.fee, 2_717);
   assert.equal(s.aiCost, 5_000);
   assert.equal(s.margin, 79_900 - 7_264 - 2_717 - 5_000 - 5_436);
   assert.deepEqual(s.byPlan.pro, { orders: 1, net: 50_000 });

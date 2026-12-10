@@ -11,7 +11,6 @@ import { FreeKeyBanner } from "@/components/site/free-key-banner";
 import { OwnKeyPricing } from "@/components/site/own-key-pricing";
 import { PRODUCTS } from "@/lib/payments/pro";
 
-const won = (n: number) => `₩${n.toLocaleString("ko-KR")}`;
 
 // Public pricing: the plans, how credits are charged, what a month of
 // Plus covers (computed from the real per-tool credits), the price of
@@ -39,7 +38,7 @@ export function PricingView({ signedIn }: { signedIn: boolean }) {
     { icon: ReceiptText, title: { ko: "실행 전에 보여 드려요", en: "Shown before you run" }, body: { ko: "도구 화면의 실행 버튼 위에 이번 실행에 드는 크레딧과 남는 크레딧이 나와요.", en: "Above the run button: what this run costs and what you'll have left." } },
     { icon: Undo2, title: { ko: "실패·취소는 자동 환불", en: "Failures and cancels refunded" }, body: { ko: "실행할 때 크레딧을 잡아 두고, 끝나면 차감해요. 실패하거나 취소하면 돌려드려요.", en: "Credits are held when a run starts and charged when it finishes. Failed or cancelled runs are refunded." } },
     { icon: Wand2, title: { ko: "일부만 다시 만들기는 4분의 1", en: "Redoing one part costs a quarter" }, body: { ko: "결과의 한 부분만 고치면 그 도구 크레딧의 25%(최소 5)만 들어요.", en: "Rewriting one section costs 25% of the tool's credits (at least 5)." } },
-    { icon: Coins, title: { ko: `모자라면 ${won(PRODUCTS.topup.amount)} 충전`, en: `Top up for ${won(PRODUCTS.topup.amount)}` }, body: { ko: `플러스·프로 이용 중에 ${PRODUCTS.topup.credits} 크레딧을 더할 수 있어요. 충전한 크레딧은 유효기간이 없어요.`, en: `On Plus or Pro, add ${PRODUCTS.topup.credits} credits anytime. Top-up credits never expire.` } },
+    { icon: Coins, title: { ko: "모자라면 연장", en: "Running low? Extend" }, body: { ko: "이용 중에 플랜을 다시 구매해 코드를 등록하면 30일과 그 플랜의 크레딧이 더해지고, 남은 크레딧도 그대로예요.", en: "Buy your plan again and redeem the code: 30 days and that plan's credits are added, and what's left stays." } },
   ];
   if (OWN_KEY_ONLY) {
     const keyFaq = FAQ.filter((f) => f.category === "api");
